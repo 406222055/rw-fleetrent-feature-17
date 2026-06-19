@@ -10,9 +10,10 @@
       "vehicleType": "商务车",
       "startAt": "2026-06-20T09:00",
       "endAt": "2026-06-20T18:30",
-      "status": "pending",
-      "createdAt": "2026-06-19T11:26:55+08:00",
-      "updatedAt": "2026-06-19T11:26:55+08:00"
+      "status": "completed",
+      "vehicleId": "veh-001",
+      "createdAt": "2026-06-19T11:39:20+08:00",
+      "updatedAt": "2026-06-19T11:41:39+08:00"
     },
     {
       "id": "req-1002",
@@ -25,22 +26,8 @@
       "startAt": "2026-06-21T08:30",
       "endAt": "2026-06-21T16:00",
       "status": "approved",
-      "createdAt": "2026-06-19T11:26:55+08:00",
-      "updatedAt": "2026-06-19T11:26:55+08:00"
-    },
-    {
-      "id": "req-b0c1f0c3",
-      "requester": "赵明",
-      "department": "销售一部",
-      "phone": "13800002026",
-      "destination": "昆山客户现场",
-      "purpose": "合同签署与设备验收",
-      "vehicleType": "商务车",
-      "startAt": "2026-06-20T11:00",
-      "endAt": "2026-06-20T15:00",
-      "status": "approved",
-      "createdAt": "2026-06-19T11:29:17+08:00",
-      "updatedAt": "2026-06-19T11:29:41+08:00"
+      "createdAt": "2026-06-19T11:39:20+08:00",
+      "updatedAt": "2026-06-19T11:39:20+08:00"
     }
   ],
   "vehicles": [
@@ -53,7 +40,7 @@
       "status": "available",
       "driver": "周航",
       "mileage": 48200,
-      "updatedAt": "2026-06-19T11:26:55+08:00"
+      "updatedAt": "2026-06-19T11:41:39+08:00"
     },
     {
       "id": "veh-002",
@@ -64,7 +51,7 @@
       "status": "available",
       "driver": "李然",
       "mileage": 31540,
-      "updatedAt": "2026-06-19T11:26:55+08:00"
+      "updatedAt": "2026-06-19T11:39:20+08:00"
     },
     {
       "id": "veh-003",
@@ -75,17 +62,17 @@
       "status": "available",
       "driver": "陈路",
       "mileage": 62910,
-      "updatedAt": "2026-06-19T11:26:55+08:00"
+      "updatedAt": "2026-06-19T11:39:20+08:00"
     }
   ],
   "logs": [
     {
-      "id": "log-28f7cd2c",
+      "id": "log-a779c1ae",
       "requestId": "req-1001",
       "actor": "系统",
       "action": "created",
       "note": "导入待审批申请",
-      "createdAt": "2026-06-19T11:26:55+08:00",
+      "createdAt": "2026-06-19T11:39:20+08:00",
       "requestSnapshot": {
         "id": "req-1001",
         "requester": "王晨",
@@ -97,17 +84,17 @@
         "startAt": "2026-06-20T09:00",
         "endAt": "2026-06-20T18:30",
         "status": "pending",
-        "createdAt": "2026-06-19T11:26:55+08:00",
-        "updatedAt": "2026-06-19T11:26:55+08:00"
+        "createdAt": "2026-06-19T11:39:20+08:00",
+        "updatedAt": "2026-06-19T11:39:20+08:00"
       }
     },
     {
-      "id": "log-7e4a0a2b",
+      "id": "log-54c3de40",
       "requestId": "req-1002",
       "actor": "车队主管",
       "action": "approved",
       "note": "用途和时间已确认",
-      "createdAt": "2026-06-19T11:26:55+08:00",
+      "createdAt": "2026-06-19T11:39:20+08:00",
       "requestSnapshot": {
         "id": "req-1002",
         "requester": "林雨",
@@ -119,52 +106,75 @@
         "startAt": "2026-06-21T08:30",
         "endAt": "2026-06-21T16:00",
         "status": "approved",
-        "createdAt": "2026-06-19T11:26:55+08:00",
-        "updatedAt": "2026-06-19T11:26:55+08:00"
+        "createdAt": "2026-06-19T11:39:20+08:00",
+        "updatedAt": "2026-06-19T11:39:20+08:00"
       }
     },
     {
-      "id": "log-7a7b2a41",
-      "requestId": "req-b0c1f0c3",
-      "actor": "申请人",
-      "action": "created",
-      "note": "提交租赁用车申请",
-      "createdAt": "2026-06-19T11:29:17+08:00",
-      "requestSnapshot": {
-        "id": "req-b0c1f0c3",
-        "requester": "赵明",
-        "department": "销售一部",
-        "phone": "13800002026",
-        "destination": "昆山客户现场",
-        "purpose": "合同签署与设备验收",
-        "vehicleType": "商务车",
-        "startAt": "2026-06-20T11:00",
-        "endAt": "2026-06-20T15:00",
-        "status": "pending",
-        "createdAt": "2026-06-19T11:29:17+08:00",
-        "updatedAt": "2026-06-19T11:29:17+08:00"
-      }
-    },
-    {
-      "id": "log-be858b99",
-      "requestId": "req-b0c1f0c3",
+      "id": "log-28276afa",
+      "requestId": "req-1001",
       "actor": "车队主管",
       "action": "approved",
       "note": "确认申请信息后通过",
-      "createdAt": "2026-06-19T11:29:41+08:00",
+      "createdAt": "2026-06-19T11:39:46+08:00",
       "requestSnapshot": {
-        "id": "req-b0c1f0c3",
-        "requester": "赵明",
-        "department": "销售一部",
-        "phone": "13800002026",
-        "destination": "昆山客户现场",
-        "purpose": "合同签署与设备验收",
+        "id": "req-1001",
+        "requester": "王晨",
+        "department": "市场部",
+        "phone": "13800001001",
+        "destination": "苏州客户现场",
+        "purpose": "客户复盘会议",
         "vehicleType": "商务车",
-        "startAt": "2026-06-20T11:00",
-        "endAt": "2026-06-20T15:00",
+        "startAt": "2026-06-20T09:00",
+        "endAt": "2026-06-20T18:30",
+        "status": "pending",
+        "createdAt": "2026-06-19T11:39:20+08:00",
+        "updatedAt": "2026-06-19T11:39:20+08:00"
+      }
+    },
+    {
+      "id": "log-b22f85b1",
+      "requestId": "req-1001",
+      "actor": "调度员",
+      "action": "dispatched",
+      "note": "按车型和时间完成派车",
+      "createdAt": "2026-06-19T11:40:47+08:00",
+      "requestSnapshot": {
+        "id": "req-1001",
+        "requester": "王晨",
+        "department": "市场部",
+        "phone": "13800001001",
+        "destination": "苏州客户现场",
+        "purpose": "客户复盘会议",
+        "vehicleType": "商务车",
+        "startAt": "2026-06-20T09:00",
+        "endAt": "2026-06-20T18:30",
         "status": "approved",
-        "createdAt": "2026-06-19T11:29:17+08:00",
-        "updatedAt": "2026-06-19T11:29:41+08:00"
+        "createdAt": "2026-06-19T11:39:20+08:00",
+        "updatedAt": "2026-06-19T11:39:46+08:00"
+      }
+    },
+    {
+      "id": "log-ca5018ee",
+      "requestId": "req-1001",
+      "actor": "调度员",
+      "action": "completed",
+      "note": "车辆已归还并释放",
+      "createdAt": "2026-06-19T11:41:39+08:00",
+      "requestSnapshot": {
+        "id": "req-1001",
+        "requester": "王晨",
+        "department": "市场部",
+        "phone": "13800001001",
+        "destination": "苏州客户现场",
+        "purpose": "客户复盘会议",
+        "vehicleType": "商务车",
+        "startAt": "2026-06-20T09:00",
+        "endAt": "2026-06-20T18:30",
+        "status": "dispatched",
+        "vehicleId": "veh-001",
+        "createdAt": "2026-06-19T11:39:20+08:00",
+        "updatedAt": "2026-06-19T11:40:47+08:00"
       }
     }
   ]

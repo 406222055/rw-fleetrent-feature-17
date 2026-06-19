@@ -342,10 +342,10 @@ func (s *Store) approve(index int, payload actionPayload) error {
 	if req.Status != "pending" {
 		return errors.New("只有待审批申请可以通过")
 	}
+	snapshot := *req
 	req.Status = "approved"
 	req.RejectReason = ""
 	req.UpdatedAt = time.Now().Format(time.RFC3339)
-	snapshot := *req
 	s.appendLog(req.ID, actorOrDefault(payload.Actor, "车队主管"), "approved", noteOrDefault(payload.Note, "审批通过"), &snapshot)
 	return nil
 }
@@ -359,11 +359,11 @@ func (s *Store) reject(index int, payload actionPayload) error {
 	if note == "" {
 		return errors.New("驳回时必须填写原因")
 	}
+	snapshot := *req
 	req.Status = "rejected"
 	req.RejectReason = note
 	req.VehicleID = ""
 	req.UpdatedAt = time.Now().Format(time.RFC3339)
-	snapshot := *req
 	s.appendLog(req.ID, actorOrDefault(payload.Actor, "审批人"), "rejected", note, &snapshot)
 	return nil
 }
@@ -388,13 +388,13 @@ func (s *Store) dispatch(index int, payload actionPayload) error {
 		return errors.New("该车辆在申请时间段已有派车记录")
 	}
 
+	snapshot := *req
 	now := time.Now().Format(time.RFC3339)
 	req.Status = "dispatched"
 	req.VehicleID = vehicle.ID
 	req.UpdatedAt = now
 	vehicle.Status = "busy"
 	vehicle.UpdatedAt = now
-	snapshot := *req
 	s.appendLog(req.ID, actorOrDefault(payload.Actor, "调度员"), "dispatched", noteOrDefault(payload.Note, "完成派车"), &snapshot)
 	return nil
 }
@@ -408,12 +408,12 @@ func (s *Store) returnVehicle(index int, payload actionPayload) error {
 	if vehicleIndex < 0 {
 		return errors.New("派车车辆不存在")
 	}
+	snapshot := *req
 	now := time.Now().Format(time.RFC3339)
 	req.Status = "completed"
 	req.UpdatedAt = now
 	s.Vehicles[vehicleIndex].Status = "available"
 	s.Vehicles[vehicleIndex].UpdatedAt = now
-	snapshot := *req
 	s.appendLog(req.ID, actorOrDefault(payload.Actor, "调度员"), "completed", noteOrDefault(payload.Note, "车辆已归还"), &snapshot)
 	return nil
 }
